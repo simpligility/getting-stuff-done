@@ -289,6 +289,20 @@ the [development process page](https://trino.io/development/process.html) and in
 the `trinodb` skill. Fork the repository, keep `upstream` pointing at
 `trinodb/trino.io`, work on a branch, and open a pull request.
 
+**Fork pull requests get no automatic deploy preview.** Since a Netlify policy
+change on November 16, 2026, a deploy preview for a pull request from a fork
+waits for manual approval by a member of the Netlify team, shown as a
+"Deploy request pending review" comment from the Netlify bot. Manfred does not
+have that access. A pull request from a branch in `trinodb/trino.io` itself
+still builds a preview automatically. When a change needs the preview, such as
+a Ruby version or dependency update, or anything that depends on redirects,
+and the author has push access, push the branch to `upstream` and open the pull
+request from there. If a fork pull request already exists, open a replacement
+from the upstream branch, close the original with a comment that explains the
+move, and note on the new pull request that approvals on the original carry
+over. Pull requests from outside contributors stay on their forks and do
+without a preview unless a Netlify team member approves it.
+
 Commit messages follow the Chris Beams conventions. The process page explicitly
 prohibits AI attribution footers such as `Co-authored-by:` or `Assisted-by:` on
 Trino commits, and that applies to this repository too, including when preparing
