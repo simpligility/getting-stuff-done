@@ -204,7 +204,8 @@ python3 scripts/imapctl.py trash 12345 --folder INBOX
 ```
 
 All search filters are case-insensitive substring matches done by the server,
-and they combine with AND. `--to` matches both To and Cc. Dates use the IMAP
+and they combine with AND. `--to` matches both To and Cc. `--text` matches the
+headers and the body. Dates use the IMAP
 format `DD-Mon-YYYY`. `--json` on `search` returns the full header set,
 including `Message-ID`, `In-Reply-To`, and `References`. In the plain output a
 `*` marks unread messages.

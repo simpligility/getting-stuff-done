@@ -10,7 +10,8 @@ Usage:
   imapctl.py check
   imapctl.py folders
   imapctl.py search [--folder F] [--list-id S] [--from S] [--to S]
-                    [--subject S] [--header NAME VALUE] [--since DD-Mon-YYYY]
+                    [--subject S] [--text S] [--header NAME VALUE]
+                    [--since DD-Mon-YYYY]
                     [--before DD-Mon-YYYY] [--unseen] [--limit N] [--json]
   imapctl.py show UID [--folder F] [--max-chars N]
   imapctl.py move UID... --to-folder DEST [--folder F] [--apply]
@@ -179,6 +180,8 @@ def build_criteria(args):
         crit += ["OR", "TO", imap_string(args.to), "CC", imap_string(args.to)]
     if args.subject:
         crit += ["SUBJECT", imap_string(args.subject)]
+    if args.text:
+        crit += ["TEXT", imap_string(args.text)]
     for name, value in args.header or []:
         crit += ["HEADER", name, imap_string(value)]
     if args.since:
@@ -375,6 +378,7 @@ def parser():
     s.add_argument("--from", dest="from_", help="substring of From")
     s.add_argument("--to", help="substring of To or Cc")
     s.add_argument("--subject", help="substring of Subject")
+    s.add_argument("--text", help="substring of the headers or the body")
     s.add_argument("--header", nargs=2, action="append",
                    metavar=("NAME", "VALUE"), help="any header substring")
     s.add_argument("--since", help="date, for example 01-Jan-2026")
