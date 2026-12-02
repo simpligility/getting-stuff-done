@@ -166,10 +166,12 @@ merged, to keep the release notes PR updated until the next release is ready.
       ```
 7.  **Refine release notes in docs/release-notes.md**:
     * Analyze the newly merged PRs.
-    * Add descriptive entries to the **General** category and, when there are
-      user-visible UI changes, the **UI** category in `docs/release-notes.md`.
-      Omit the **UI** heading when it has no entries. Follow
-      [Writing entries](#writing-entries) for triage, order, and wording.
+    * Add descriptive entries to the **General** category, to the **Security**
+      category for security changes, and to the **UI** category for
+      user-visible UI changes in `docs/release-notes.md`. Omit the
+      **Security** and **UI** headings when they have no entries. Follow
+      [Writing entries](#writing-entries) for triage, sections, order, and
+      wording.
     * The description of each PR should contain a suggestion for the release
       notes entry, which you can refine for clarity and consistency. If you
       insert a release notes entry or determine that no entry is needed, mark
@@ -214,7 +216,7 @@ Use this phase once maintainers agree on the release date.
     `gh api repos/trinodb/trino-gateway/compare/<version>...<merge-commit-sha> --jq .status`,
     which returns `behind` or `identical` for a commit in the release tag.
 2.  Replace "Planned Date" with the release date, for example `25 Aug 2026`.
-3.  Remove the **UI** heading if it has no entries.
+3.  Remove the **Security** and **UI** headings if they have no entries.
 4.  Re-read the whole release section for consistency of wording, order, and
     duplicated entries.
 5.  Build the documentation with `mkdocs build --strict` in the project root,
@@ -277,9 +279,26 @@ releases in `docs/release-notes.md`.
 * Mark `✅ docs` when the needed documentation is merged or none is needed.
   Leave `❌ docs` while it is missing and add a pending question.
 
+### Sections
+
+Each release has up to three sections, in this order, following the
+`## Security` section of the Trino release notes:
+
+* **General** for everything that is not in another section.
+* **Security** for authentication, authorization, session handling,
+  vulnerability fixes, CVE fixes in shipped components, and hardening that
+  protects users, such as request limits against denial of service or
+  preventing credentials from leaking into logs. A breaking change that
+  belongs here stays here with its breaking change prefix.
+* **UI** for user-visible changes of the web UI, including security related
+  ones, such as how the web UI handles a missing role.
+
+A feature that only uses authentication data, such as extracting the user for
+routing rules from a token, stays in **General**.
+
 ### Ordering
 
-Order entries within **General** and **UI** by type:
+Order entries within each section by type:
 
 1. New features, starting with `Add`, `Add support for`, `Allow`, or similar.
 2. Other behavior changes, such as `Require`, `Remove`, `Rename`, or
@@ -470,7 +489,18 @@ and the [GitHub release section for version
 ```
 
 Add the following section after **General** only when the release has one or
-more user-visible UI changes:
+more security changes:
+
+```markdown
+**Security**
+
+* <Change description>
+  ([#<PR_NUMBER_OR_ISSUE_NUMBER>](https://github.com/trinodb/trino-gateway/<pull_or_issues>/<NUMBER>))
+```
+
+Add the following section after **Security**, or after **General** when there
+is no **Security** section, only when the release has one or more
+user-visible UI changes:
 
 ```markdown
 **UI**
