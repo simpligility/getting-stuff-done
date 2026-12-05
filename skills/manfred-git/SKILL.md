@@ -568,8 +568,10 @@ Preserve the original author. A rebase, an amend, and a `git commit --amend`
 all keep the author field, while making Manfred the committer, which is
 correct and needs no intervention.
 
-Add Manfred as a co-author when he made a substantive contribution such as
-resolving conflicts or reworking the change:
+Add Manfred as a co-author only for a substantive contribution, such as
+reworking or extending the change. A rebase is not one, whether it is
+mechanical or needs conflict resolution that changes little code. The trailer
+for a substantive contribution is:
 
 ```
 Co-authored-by: Manfred Moser <manfred@simpligility.ca>
