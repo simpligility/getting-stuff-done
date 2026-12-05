@@ -529,11 +529,14 @@ Changes:
 
 * Fix runtime Jetty compression failures with the Docker image.
   ([#1094](https://github.com/trinodb/trino-gateway/pull/1094))
-* Improve security of the `/webapp/findQueryHistory` endpoint.
-  ([#991](https://github.com/trinodb/trino-gateway/issues/991))
 * Prevent silent routing mistakes for `SHOW BRANCHES`, `CREATE`/`DROP BRANCH`,
   `REFRESH VIEW`, and column `SET`/`DROP DEFAULT` statements.
   ([#1121](https://github.com/trinodb/trino-gateway/pull/1121))
+
+**Security**
+
+* Improve security of the `/webapp/findQueryHistory` endpoint.
+  ([#991](https://github.com/trinodb/trino-gateway/issues/991))
 
 More details and a list of all merged pull requests are [available in the
 milestone 20
