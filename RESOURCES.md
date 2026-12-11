@@ -34,6 +34,7 @@ time:
 * [Agentic research](https://github.com/agentic-research) - collection of AI
   tools from [James Gardner jamestexas](https://github.com/jamestexas) who has
   more interesting repos in his account as well
+* [Cloudflare security audit skill](https://github.com/cloudflare/security-audit-skill)
 
 ## Writing
 
