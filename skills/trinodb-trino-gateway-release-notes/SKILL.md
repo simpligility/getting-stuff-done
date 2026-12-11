@@ -369,6 +369,22 @@ when unsure.
 * Put the PR or issue link of each entry on its own line in the source, after
   the entry text, even when the text leaves room for it on its last line. This
   keeps the source easy to read.
+* Reference a security vulnerability with its own link line after the PR or
+  issue link, and keep the identifier out of the entry text:
+  * For a Trino Gateway security advisory, use the GHSA ID as the link text and
+    link to the advisory, for example
+    `([GHSA-xxxx-xxxx-xxxx](https://github.com/trinodb/trino-gateway/security/advisories/GHSA-xxxx-xxxx-xxxx))`.
+    The advisory shows the CVE, the affected versions, and the credits, and
+    GitHub links the CVE back to it.
+  * For a CVE in a shipped component without a Trino Gateway advisory, such as
+    the JDK in the Docker image, use the CVE ID as the link text and link to its
+    record, for example
+    `([CVE-2026-114938](https://www.cve.org/CVERecord?id=CVE-2026-114938))`.
+  * Add an advisory link only once the advisory is published, since a draft
+    advisory returns 404. `mkdocs build --strict` does not check external
+    links.
+  * The Trino release notes have no precedent. Trino 337 only added a note at
+    the top of the release about a vulnerability fix, without an ID.
 * Use the full product names Trino Gateway and Trino. Never shorten Trino
   Gateway to "the gateway", as described in the `trinodb` base skill. Use the
   full names of external products too, such as AWS Glue rather than Glue.
