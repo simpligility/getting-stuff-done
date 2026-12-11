@@ -441,14 +441,17 @@ Within each group, put the more significant or more widely used change first.
   provides it. "Add support for adding comments to materialized views with
   [](/sql/comment)" rather than "Add support for the `COMMENT ON MATERIALIZED
   VIEW` statement".
-* For an improvement that is enabled by default, describe the improvement and
+* For an improvement that is on by default, describe the improvement and
   add "This can be deactivated by setting the `prop.name` configuration
   property to `false`." as a second sentence.
-* Avoid "disable" and "disabled". Name the property and its value instead, for
-  example "when the `delta.enableDeletionVectors` table property is set to
-  `false`", or use "turn off" or "deactivate", for example "Add support for
-  turning off reporting of metrics by setting the `prop.name` configuration
-  property to `false`" or "when complex join pushdown is deactivated".
+* Avoid "disable", "enable", "turn off", and "turn on", and their forms. Name
+  the property and its value instead, for example "when the
+  `delta.enableDeletionVectors` table property is set to `false`", or use
+  "switch off" or "deactivate", and "switch on" or "activate", for example
+  "Add support for switching off reporting of metrics by setting the
+  `prop.name` configuration property to `false`" or "when complex join
+  pushdown is deactivated". Leave property names such as
+  `delta.enableDeletionVectors` unchanged.
 * Link the feature to its documentation where a page or labeled section
   covers it, as described in [Syntax](#syntax). Read the target content
   before linking, and link only when it explains what the entry describes:

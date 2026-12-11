@@ -229,7 +229,7 @@ or the company's own staff. Check these before accepting one:
 * **One commit** with a subject in the repository style, such as
   `Add Tabularis to ecosystem client applications` or
   `Add Wordfully to Trino users list`. Squash a multi-commit contribution when
-  maintainer edits are enabled, keeping the contributor as author.
+  maintainer edits are allowed, keeping the contributor as author.
 
 To inspect the files of a pull request without credentials, which also works
 where `gh` cannot reach GitHub, fetch its head over HTTPS into the clone. The

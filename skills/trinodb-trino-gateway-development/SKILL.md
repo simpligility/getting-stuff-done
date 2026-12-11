@@ -121,13 +121,13 @@ the process exits with code 100 before it serves traffic. Trino Gateway 20
 accepts the same configuration and starts normally, so this is a behavior
 change that surfaces on upgrade rather than a long-standing rule.
 
-A property belonging to a feature that is turned off still counts as unused.
+A property belonging to a feature that is switched off still counts as unused.
 With `http-server.http.enabled` set to `false`, a leftover
 `http-server.http.port` is enough to stop startup. This affected the Trino
 Gateway Helm chart in `trinodb/charts`, where the default values set both
 properties and a values merge for an HTTPS-only deployment kept the port. The
 fix was to omit the property from the rendered configuration when HTTP is
-disabled.
+switched off.
 
 The behavior most likely comes from the Airlift configuration framework, which
 moved from version 435 to 441 during the Trino Gateway 21 development cycle.
@@ -135,7 +135,7 @@ That cause is not confirmed against the upstream change, so verify it before
 relying on it.
 
 When upgrading a deployment, a Helm chart, or documentation to Trino Gateway
-21, review the rendered configuration for properties that belong to disabled
+21, review the rendered configuration for properties that belong to switched off
 features.
 
 ## Review expectations

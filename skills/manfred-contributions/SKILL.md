@@ -219,7 +219,7 @@ Close the issue when the work merges, and the board follows.
 
 ## Automation already in place
 
-Four project workflows are enabled, which shapes what needs doing manually:
+Four project workflows are active, which shapes what needs doing manually:
 
 | Workflow | Effect |
 |---|---|

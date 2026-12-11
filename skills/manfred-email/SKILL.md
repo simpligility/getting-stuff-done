@@ -182,7 +182,7 @@ Do not work around it by moving the config or the password. Run the scripts
 outside the sandbox with the harness's own mechanism, which asks Manfred for
 approval:
 
-* Claude Code — run the command with the sandbox disabled, or exempt the
+* Claude Code — run the command with the sandbox switched off, or exempt the
   scripts permanently with `sandbox.excludedCommands` in the user settings,
   managed with `/sandbox`.
 * Other harnesses — use their equivalent escalation, such as an unsandboxed or

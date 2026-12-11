@@ -548,7 +548,7 @@ As a maintainer, Manfred sometimes continues or finishes a contributor's pull
 request rather than sending it back for another round: rebasing it onto the
 default branch, resolving conflicts, tidying the commit message, and pushing the
 result to the contributor's branch. This works when the pull request has
-maintainer edits enabled, which the GitHub API reports as `maintainerCanModify`.
+maintainer edits allowed, which the GitHub API reports as `maintainerCanModify`.
 
 ### Checking out the branch
 

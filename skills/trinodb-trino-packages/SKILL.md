@@ -108,7 +108,7 @@ extra changes. Cite what you find.
    be dropped in the 481 bump.
 
 4. **Check plugin availability.** To add newly available plugins, confirm their
-   zips exist on the release before enabling them in the provisio descriptors or
+   zips exist on the release before activating them in the provisio descriptors or
    `build.sh`.
 
 ## Step 2 — custom tarball in `trino-server-custom/`

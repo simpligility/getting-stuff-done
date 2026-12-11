@@ -325,10 +325,10 @@ Checking the rendered slide:
 * This is the reliable way to see whether text still fits beside an image, at
   the size the audience sees, without opening the deck in a browser.
 
-Turning off autofit:
+Switching off autofit:
 
 * Auto shrink-to-fit resizes body text per slide and makes font sizes look
-  inconsistent. Disable it on a text placeholder with `updateShapeProperties`,
+  inconsistent. Switch it off on a text placeholder with `updateShapeProperties`,
   setting `autofit.autofitType` to `NONE` and `fields` to
   `autofit.autofitType`. With autofit off, rely on the template's placeholder
   sizes and let an overflowing slide signal that it carries too much content.

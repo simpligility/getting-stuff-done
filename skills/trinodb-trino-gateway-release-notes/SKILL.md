@@ -307,6 +307,28 @@ Order entries within each section by type:
 4. Bug fixes, starting with `Fix` or `Prevent`.
 
 Within each group, put the more significant or more widely used change first.
+Order breaking changes by how many deployments they affect and how severe the
+fixed problem is, such as a new request size limit before a stricter check
+for a rarely used setting.
+
+Classify an entry by its effect for users, not by the first verb of the PR
+title:
+
+* A new property that changes nothing unless it is set is a new feature, even
+  when it fixes a limitation for some users.
+* A resource or performance improvement that is on by default belongs with
+  `Improve` and `Reduce`, even when it changes a default, such as requesting
+  compressed responses from Trino clusters. Start the entry with what
+  improves, for example "Reduce network traffic between Trino Gateway and Trino
+  clusters".
+* A change that corrects wrong information, such as tables reported to routing
+  rules that the query never uses, is a fix and starts with `Fix`, even when it
+  removes something users saw before.
+* A correction of documentation that users may have copied, such as
+  configuration examples, is a behavior change, not a fix of Trino Gateway.
+* Use `Prevent` when the change avoids harm to the user, such as a forced log
+  out or routing to an unhealthy Trino cluster, rather than describing the
+  wrong behavior with `Fix`.
 
 ### Breaking changes
 
@@ -333,7 +355,7 @@ when unsure.
   routing to unhealthy Trino clusters or data loss.
 * Describe the capability rather than the property or endpoint that provides
   it. When a change adds configuration, name the property after describing
-  the capability. For an improvement that is enabled by default, add "This can be
+  the capability. For an improvement that is on by default, add "This can be
   deactivated by setting the `<property>` configuration property to `false`."
   as a second sentence.
 * For a new feature, describe only the capability. Leave out the API or
@@ -351,9 +373,11 @@ when unsure.
   of clients that use Trino OAuth2 refresh tokens, for routing rules and the
   query history" rather than "Add support for extracting the user from Trino
   OAuth2 refresh tokens".
-* Avoid "disable" and "disabled". Name the property and its value instead, or
-  use "turn off" or "deactivate", for example "Add support for turning off
+* Avoid "disable", "enable", "turn off", and "turn on", and their forms. Name
+  the property and its value instead, or use "switch off" or "deactivate", and
+  "switch on" or "activate", for example "Add support for switching off
   <feature> by setting the `<property>` configuration property to `false`".
+  Leave property names unchanged.
 * When a fix turns incorrect behavior into a failure, say so in a second
   sentence, for example "The request fails instead."
 * Decide on examples by whether documentation carries the details:
@@ -411,7 +435,7 @@ when unsure.
 The docs are Markdown rendered with MkDocs. Link other pages in `docs/` with a
 relative path, optionally with an anchor, for example
 `[routing rules](routing-rules.md)` or
-`[enable monitoring](operation.md#monitoring)`.
+`[set up monitoring](operation.md#monitoring)`.
 
 * Link a feature to its documentation only where a page or section covers it.
   Read the target content before linking, and link only when it explains what
