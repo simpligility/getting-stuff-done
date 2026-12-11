@@ -340,6 +340,17 @@ when unsure.
   endpoint used to apply it, such as "with the backend API", and the problem
   it solves, such as "This prevents slow and failing logins". The linked
   documentation explains when and how to use it.
+* For a new configuration property, say what users gain and who is affected,
+  not only what the property sets. Write "Add support for checking the health
+  of more than 20 Trino clusters at the same time with the
+  `monitor.threadPoolSize` configuration property" rather than "Add support for
+  setting the number of threads for health checks".
+* For data that Trino Gateway extracts from a request, such as the user or the
+  query properties, name where it is used: routing rules, the external routing
+  service, or the query history. Write "Add support for identifying the user
+  of clients that use Trino OAuth2 refresh tokens, for routing rules and the
+  query history" rather than "Add support for extracting the user from Trino
+  OAuth2 refresh tokens".
 * Avoid "disable" and "disabled". Name the property and its value instead, or
   use "turn off" or "deactivate", for example "Add support for turning off
   <feature> by setting the `<property>` configuration property to `false`".
