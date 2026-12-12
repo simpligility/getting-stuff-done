@@ -169,7 +169,8 @@ merged, to keep the release notes PR updated until the next release is ready.
     * Add descriptive entries to the **General** category, to the **Security**
       category for security changes, and to the **UI** category for
       user-visible UI changes in `docs/release-notes.md`. Omit the
-      **Security** and **UI** headings when they have no entries. Follow
+      **Security**, **UI**, and **Helm chart** headings when they have no
+      entries. Follow
       [Writing entries](#writing-entries) for triage, sections, order, and
       wording.
     * The description of each PR should contain a suggestion for the release
@@ -188,6 +189,20 @@ merged, to keep the release notes PR updated until the next release is ready.
       `([#123](https://github.com/trinodb/trino-gateway/issues/123))`.
       Otherwise, link to the PR,
       `([#124](https://github.com/trinodb/trino-gateway/pull/124))`.
+    * **Helm chart changes**: Find the changes to the Trino Gateway chart in
+      [trinodb/charts](https://github.com/trinodb/charts) since the last chart
+      release, which is the "Release Trino Gateway chart" commit in the
+      following list:
+
+      ```bash
+      gh api 'repos/trinodb/charts/commits?path=charts/gateway&per_page=40' \
+        --jq '.[] | "\(.sha[0:8]) \(.commit.committer.date) \(.commit.message|split("\n")[0])"'
+      ```
+
+      Read the pull request of each commit with
+      `gh api repos/trinodb/charts/commits/<sha>/pulls`, add entries to the
+      **Helm chart** category, and track the pull requests in the
+      `## Helm chart` section of the PR body.
     * When unsure about the effect, the breaking status, or whether an entry is
       needed, still write the best entry and add a pending question rather
       than leaving the PR open.
@@ -216,7 +231,8 @@ Use this phase once maintainers agree on the release date.
     `gh api repos/trinodb/trino-gateway/compare/<version>...<merge-commit-sha> --jq .status`,
     which returns `behind` or `identical` for a commit in the release tag.
 2.  Replace "Planned Date" with the release date, for example `25 Aug 2026`.
-3.  Remove the **Security** and **UI** headings if they have no entries.
+3.  Remove the **Security**, **UI**, and **Helm chart** headings if they have
+    no entries.
 4.  Re-read the whole release section for consistency of wording, order, and
     duplicated entries.
 5.  Build the documentation with `mkdocs build --strict` in the project root,
@@ -281,7 +297,7 @@ releases in `docs/release-notes.md`.
 
 ### Sections
 
-Each release has up to three sections, in this order, following the
+Each release has up to four sections, in this order, following the
 `## Security` section of the Trino release notes:
 
 * **General** for everything that is not in another section.
@@ -292,6 +308,21 @@ Each release has up to three sections, in this order, following the
   belongs here stays here with its breaking change prefix.
 * **UI** for user-visible changes of the web UI, including security related
   ones, such as how the web UI handles a missing role.
+* **Helm chart** for changes to the Trino Gateway chart in
+  [trinodb/charts](https://github.com/trinodb/charts) since the last chart
+  release. The chart release for the version includes them.
+
+Entries in **Helm chart** differ from the other sections in two ways:
+
+* Link the pull request or issue in trinodb/charts, for example
+  `([#471](https://github.com/trinodb/charts/pull/471))`.
+* Link a new chart value to the
+  [chart README](https://github.com/trinodb/charts/tree/main/charts/gateway),
+  which documents all values, since the Trino Gateway docs do not cover them.
+
+A chart change that makes `helm upgrade` fail for a values file that installed
+before is a breaking change, even when that installation was already
+misconfigured.
 
 A feature that only uses authentication data, such as extracting the user for
 routing rules from a token, stays in **General**.
@@ -510,6 +541,22 @@ The dated headings are in chronological order with the most recent at the
 bottom, each date is the UTC `mergedAt` day, and #1205 still shows `❌ docs`
 because its documentation is not yet resolved.
 
+Track the Helm chart pull requests in a separate section at the end of the PR
+body, after the last dated heading. A bare `#<number>` resolves to a
+trino-gateway PR, so use the `trinodb/charts#<number>` form:
+
+```markdown
+## Helm chart
+
+Pull requests merged in trinodb/charts for the Trino Gateway chart since chart
+<previous-chart-version>, with the same format.
+
+### 09 Dec 2026
+
+* trinodb/charts#472 ✅ rn ✅ docs
+* trinodb/charts#471 ✅ rn ✅ docs
+```
+
 ### Release notes file template
 
 Use the following structure in `docs/release-notes.md`:
@@ -558,6 +605,16 @@ user-visible UI changes:
 
 * <Change description>
   ([#<PR_NUMBER_OR_ISSUE_NUMBER>](https://github.com/trinodb/trino-gateway/<pull_or_issues>/<NUMBER>))
+```
+
+Add the following section as the last section only when the Trino Gateway
+chart has one or more changes since the last chart release:
+
+```markdown
+**Helm chart**
+
+* <Change description>
+  ([#<PR_NUMBER_OR_ISSUE_NUMBER>](https://github.com/trinodb/charts/<pull_or_issues>/<NUMBER>))
 ```
 
 A filled-in example, the actual Trino Gateway 20 entry:
