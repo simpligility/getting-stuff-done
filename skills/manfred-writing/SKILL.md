@@ -32,6 +32,40 @@ conventions, so activate this skill before writing one.
   valuing their time.
 
 
+## Blog post voice
+
+Blog posts under Manfred's own byline are more personal than documentation.
+The rules in this section apply to those posts, and not to documentation,
+release notes, or pull request descriptions.
+
+* Write in the first person singular. Use "I", not "we", for what Manfred did,
+  thinks, or asks of the reader. Name the people or the project instead of
+  using "we" for a group.
+* Keep it informal and warm, the way Manfred talks to the community. Address
+  readers directly, as "you" and "you all". Words such as "goodies" and
+  "jam-packed", a direct ask, an occasional exclamation mark, and a dry aside
+  all fit.
+* Read a few of his earlier posts before drafting, and match them. On
+  [trino.io](https://trino.io/blog/), they are the files in `_posts` of the
+  website repository with `author` set to Manfred Moser.
+* Tell the story with people in it. Thank contributors by name, call out the
+  most active ones first, and then list everybody else. Mention an employer in
+  the body only when the person confirmed it.
+* The formatting and house style rules of this skill still apply, including
+  sentence case headings and the 80 character wrap.
+
+Manfred is the author, so statements of opinion, and his own reading of events,
+need no caveat and no confirmation. Do not list them as claims to check. Flag
+only what can be factually wrong and matters before publishing: numbers that
+have to be recounted, names and their spelling, links that do not resolve yet,
+and placeholders.
+
+Source: Manfred's feedback on 2026-12-12 while drafting the Trino Gateway 23
+post for trino.io. He described the first person as "more my style", and said
+that it is fine if some facts in a post are his assumption, since he is the
+author.
+
+
 ## Target audience
 
 * Developers, DevOps engineers, site reliability engineers, security
