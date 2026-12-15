@@ -30,6 +30,10 @@ conventions, so activate this skill before writing one.
 * **Authoritative yet accessible** — explain complex topics clearly and
   accurately without being patronizing. Assume the reader is intelligent but
   valuing their time.
+* **Quirky where Manfred is** — keep the informal or quirky phrasing Manfred
+  writes himself, since that is how he writes and talks. When reviewing his
+  edits, do not smooth it out or suggest a plainer wording. Flag only factual
+  errors and wording that leaves a fact unclear.
 
 
 ## Blog post voice
